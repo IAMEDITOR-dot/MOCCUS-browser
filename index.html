@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Browser</title>
+  <style>
+    body { margin:0; font-family:sans-serif; }
+    #bar { display:flex; background:#111; padding:5px; }
+    input { flex:1; padding:6px; }
+    button { padding:6px; }
+    iframe { width:100%; height:95vh; border:none; }
+  </style>
+</head>
+<body>
+
+<div id="bar">
+  <input id="url" placeholder="enter site...">
+  <button onclick="go()">Go</button>
+</div>
+
+<iframe id="view"></iframe>
+
+<script>
+function go() {
+  let url = document.getElementById("url").value;
+
+  if (!url.startsWith("http")) {
+    url = "https://" + url;
+  }
+
+  // call your proxy
+  document.getElementById("view").src =
+    "https://YOUR-SEALOS-URL/?url=" + encodeURIComponent(url);
+}
+</script>
+
+</body>
+</html>
